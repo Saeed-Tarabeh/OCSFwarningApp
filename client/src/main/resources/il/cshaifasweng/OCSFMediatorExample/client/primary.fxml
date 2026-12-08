@@ -3,14 +3,46 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="il.cshaifasweng.OCSFMediatorExample.client.PrimaryController">
-   <children>
-      <Label text="Welcome" />
-      <Button mnemonicParsing="false" onAction="#sendWarning" text="Send me a warning!" />
-   </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
+<VBox alignment="CENTER" spacing="20.0"
+      xmlns="http://javafx.com/javafx/11.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="il.cshaifasweng.OCSFMediatorExample.client.PrimaryController">
+    <children>
+        <Label text="Welcome" />
+        <TextField fx:id="hostField" promptText="Server address" text="localhost" />
+        <TextField fx:id="portField" promptText="Server port" text="3000" />
+        <Button text="Connect" onAction="#connectToServer" />
+        <Label fx:id="connectionStatus" text="Disconnected" />
+
+        <GridPane fx:id="boardGrid" alignment="CENTER" hgap="6" vgap="6">
+            <Button prefWidth="56" prefHeight="56" disable="true" onAction="#playSquare"
+                    GridPane.rowIndex="0" GridPane.columnIndex="0" />
+            <Button prefWidth="56" prefHeight="56" disable="true" onAction="#playSquare"
+                    GridPane.rowIndex="0" GridPane.columnIndex="1" />
+            <Button prefWidth="56" prefHeight="56" disable="true" onAction="#playSquare"
+                    GridPane.rowIndex="0" GridPane.columnIndex="2" />
+
+            <Button prefWidth="56" prefHeight="56" disable="true" onAction="#playSquare"
+                    GridPane.rowIndex="1" GridPane.columnIndex="0" />
+            <Button prefWidth="56" prefHeight="56" disable="true" onAction="#playSquare"
+                    GridPane.rowIndex="1" GridPane.columnIndex="1" />
+            <Button prefWidth="56" prefHeight="56" disable="true" onAction="#playSquare"
+                    GridPane.rowIndex="1" GridPane.columnIndex="2" />
+
+            <Button prefWidth="56" prefHeight="56" disable="true" onAction="#playSquare"
+                    GridPane.rowIndex="2" GridPane.columnIndex="0" />
+            <Button prefWidth="56" prefHeight="56" disable="true" onAction="#playSquare"
+                    GridPane.rowIndex="2" GridPane.columnIndex="1" />
+            <Button prefWidth="56" prefHeight="56" disable="true" onAction="#playSquare"
+                    GridPane.rowIndex="2" GridPane.columnIndex="2" />
+        </GridPane>
+    </children>
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
 </VBox>
